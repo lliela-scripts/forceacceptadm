@@ -1,0 +1,102 @@
+-- Player + GUI setup
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Mil0sGui"
+gui.ResetOnSpawn = false
+gui.Parent = playerGui
+
+-- Main Frame (slightly taller now)
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 200, 0, 190)
+frame.Position = UDim2.new(0.5, -100, 0.5, -95)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Parent = gui
+
+-- Title (Drag Handle)
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 25)
+title.BackgroundTransparency = 1
+title.Text = "mil0ssecret on dc"
+title.TextColor3 = Color3.fromRGB(200, 200, 200)
+title.TextScaled = true
+title.Font = Enum.Font.SourceSansBold
+title.Parent = frame
+
+-- Button creator function (cleaner code)
+local function createButton(text, yPos)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(0.8, 0, 0, 40)
+	btn.Position = UDim2.new(0.1, 0, yPos, 0)
+	btn.Text = text
+	btn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.TextScaled = true
+	btn.Font = Enum.Font.SourceSansBold
+	btn.Parent = frame
+	return btn
+end
+
+-- Buttons
+local faButton = createButton("FA", 0.2)
+local phpButton = createButton("PHP", 0.45)
+local fsButton = createButton("FS", 0.7)
+
+-- Button actions
+faButton.MouseButton1Click:Connect(function()
+	print("FA button clicked")
+end)
+
+phpButton.MouseButton1Click:Connect(function()
+	print("PHP button clicked")
+end)
+
+fsButton.MouseButton1Click:Connect(function()
+	print("FS button clicked")
+end)
+
+-- DRAG SYSTEM (PC + MOBILE)
+local UserInputService = game:GetService("UserInputService")
+
+local dragging = false
+local dragStart
+local startPos
+
+local function update(input)
+	local delta = input.Position - dragStart
+	frame.Position = UDim2.new(
+		startPos.X.Scale,
+		startPos.X.Offset + delta.X,
+		startPos.Y.Scale,
+		startPos.Y.Offset + delta.Y
+	)
+end
+
+title.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 
+	or input.UserInputType == Enum.UserInputType.Touch then
+		
+		dragging = true
+		dragStart = input.Position
+		startPos = frame.Position
+
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+			end
+		end)
+	end
+end)
+
+title.InputChanged:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseMovement 
+	or input.UserInputType == Enum.UserInputType.Touch then
+		
+		if dragging then
+			update(input)
+		end
+	end
+end)
