@@ -41,9 +41,9 @@ local function createButton(text, yPos)
 end
 
 -- Buttons
-local faButton = createButton("FA", 0.2)
-local phpButton = createButton("PHP", 0.45)
-local fsButton = createButton("FS", 0.7)
+local faButton = createButton("Force accept", 0.2)
+local phpButton = createButton("Put best pet", 0.45)
+local fsButton = createButton("Freeze screen", 0.7)
 
 -- Button actions
 faButton.MouseButton1Click:Connect(function()
